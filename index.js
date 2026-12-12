@@ -10,7 +10,10 @@ let {
   usePrivateData,
   useDropdown,
   useTooltip,
-  useDashboardState
+  useDashboardState,
+  useWriteback,
+  writeback,
+  getRunStatus
 } = window.incortaSDKApi ?? {};
 
 export {
@@ -25,5 +28,8 @@ export {
   usePrivateData,
   useDropdown,
   useTooltip,
-  useDashboardState
+  useDashboardState,
+  useWriteback,
+  writeback,
+  getRunStatus
 };
