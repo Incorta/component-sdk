@@ -11,6 +11,7 @@ import { UseQueryOptions, UseQueryResult } from 'react-query';
 import { HideTooltip, ShowTooltip } from './types/Tooltip';
 import { DynamicField } from './types/InsightContext';
 import { setDashboardState, useDashboardStateProps } from './types/DashboardState';
+import { UseWritebackResult, WritebackBatch, WritebackRunStatus } from './types/Writeback';
 
 export * from './types/AppContext';
 
@@ -33,6 +34,8 @@ export * from './types/Component';
 export * from './types/Tooltip';
 
 export * from './types/DashboardState';
+
+export * from './types/Writeback';
 
 export function useLocale(): {
   locale: string;
@@ -132,3 +135,15 @@ export function useDashboardState(payload: useDashboardStateProps): {
   dashboardState: any;
   setDashboardState: setDashboardState;
 };
+
+/**
+ * Saves a batch and follows its run until it ends. Re-run the query when `status.state` becomes
+ * `succeeded`, and show a `conflict`'s rows on the rows they belong to. One save at a time.
+ */
+export function useWriteback(): UseWritebackResult;
+
+/** Sends one save. Resolves with the run's ID once the run has started, not when it ends. */
+export function writeback(batch: WritebackBatch): Promise<{ runId: string }>;
+
+/** Reads a run's status once. */
+export function getRunStatus(runId: string): Promise<WritebackRunStatus>;
